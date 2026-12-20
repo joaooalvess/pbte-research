@@ -17,6 +17,8 @@ N = Ny * Nz
 dy = Ly/(Ny+1)
 dz = Lz/(Nz+1)
 
+resultados = {}
+
 # Massas efetivas dos vales
 vales = {
     "transversal": {
@@ -69,6 +71,14 @@ for nome, massas in vales.items():
 
     # autovalores (autoenergias)
     autoenergias, autoestados = np.linalg.eigh(H)
+
+    resultados[nome] = {
+    "energias_perp": autoenergias.copy(),
+    "mx": m_x,
+    "my": m_y,
+    "mz": m_z,
+    "nv": massas["nv"]
+    }
 
     print(f"\nMassas: my={m_y/m_e} me, mz={m_z/m_e} me")
 
