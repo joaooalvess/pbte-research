@@ -40,14 +40,14 @@ for m_y,m_z in (massas_vales):
             # conexões verticais
             if i > 0:
                 H[p, p-Ny] = -1*alfa_z
-            if i < Ny-1:
+            if i < Nz-1:
                 H[p, p+Ny] = -1*alfa_z
 
             # conexões horizontais
             if j > 0:
                 H[p, p-1] = -1*alfa_y
-            if j < Ny-1:
-                H[p, p+1] = -1*alfa_z
+            if j < Nz-1:
+                H[p, p+1] = -1*alfa_y
 
     print(H)
 
