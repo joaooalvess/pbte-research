@@ -85,28 +85,6 @@ for nome, massas in vales.items():
     for n in range(5):
         print(f"Estado {n}: {autoenergias[n]:.6e} J")
 
-    # print(autoenergias)
 
-    import matplotlib.pyplot as plt
-
-    num_estados = 1
-
-    for n in range(num_estados):
-
-        psi = autoestados[:, n].reshape(Nz, Ny)
-
-        plt.figure()
-
-        plt.imshow(np.abs(psi)**2, origin='lower',
-                extent=[0, Ly, 0, Lz],
-                cmap='viridis')
-
-        plt.colorbar(label='Densidade de probabilidade')
-        plt.xlabel('x (m)')
-        plt.ylabel('y (m)')
-        plt.title(f'Estado {n}')
-
-        plt.savefig(f"estado_{n}_{m_y/m_e},{m_z/m_e}.png", dpi=300,
-                    bbox_inches="tight")
-
-        plt.close()
+E_transversal = resultados["transversal"]["energias_perp"]
+E_longitudinal = resultados["longitudinal"]["energias_perp"]
