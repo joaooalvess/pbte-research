@@ -18,12 +18,27 @@ dy = Ly/(Ny+1)
 dz = Lz/(Nz+1)
 
 # Massas efetivas dos vales
-massas_vales = [
-    (0.168*m_e, 0.034*m_e),
-    (0.024*m_e, 0.034*m_e)
-    ]
+vales = {
+    "transversal": {
+        "mx": 0.024 * m_e,
+        "my": 0.168 * m_e,
+        "mz": 0.034 * m_e,
+        "nv": 2
+    },
 
-for m_y,m_z in (massas_vales):
+    "longitudinal": {
+        "mx": 0.168 * m_e,
+        "my": 0.024 * m_e,
+        "mz": 0.034 * m_e,
+        "nv": 2
+    }
+}
+
+for nome, massas in vales.items():
+
+    m_x = massas["mx"]
+    m_y = massas["my"]
+    m_z = massas["mz"]
 
     alfa_y = (h_bar)**2/((2*m_y)*(dy)**2)
     alfa_z = (h_bar)**2/((2*m_z)*(dz)**2)
@@ -48,8 +63,6 @@ for m_y,m_z in (massas_vales):
                 H[p, p-1] = -1*alfa_y
             if j < Nz-1:
                 H[p, p+1] = -1*alfa_y
-
-    print(H)
 
     # verificacao se a matriz é simétrica
     print(np.allclose(H, H.T))
