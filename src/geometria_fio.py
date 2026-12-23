@@ -88,3 +88,9 @@ for nome, massas in vales.items():
 
 E_transversal = resultados["transversal"]["energias_perp"]
 E_longitudinal = resultados["longitudinal"]["energias_perp"]
+
+# para facilitar a implementação do kx com base nos estados transversais,
+# definimos uma função para puxar os valores calculados
+
+def calcular_estados_transversais():
+    return resultados # em resultados estão os valores transversais que partiram do confinamento
