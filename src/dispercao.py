@@ -1,8 +1,8 @@
 import numpy as np
-from geometria_fio import resultados, h_bar, m_e, m_x
+from geometria_fio import resultados, h_bar
 
-E_g = 190e-3*m_e
 e_charge = 1.602176634e-19
+E_g = 190e-3*e_charge
 
 # o espaço de vetores de onda é contínuo, então podemos discretizá-lo para a análise
 Nk = 400
@@ -45,8 +45,49 @@ for nome, dados in resultados.items():
     print(f"\nVale: {nome}")
     print("Dimensões:", E_lambda.shape)
 
-    print("Energia inicial:",
-          E_lambda[0, 0] / e_charge * 1e3, "meV")
+    # print("Energia inicial:",
+          # E_lambda[0, 0] / e_charge * 1e3, "meV")
 
-    print("Energia final:",
-          E_lambda[0, -1] / e_charge * 1e3, "meV")
+    # print("Energia final:",
+          # E_lambda[0, -1] / e_charge * 1e3, "meV")
+
+# agora vamos implementar o método de newton para realizar o calculo da não parabolicidade
+# da energia, que retornará a energia física E(kx) a partir da energia lambda E_lambda(kx)
+
+def energia_newton(E_g, e_ref):
+
+    # Estimativa inicial
+    E_old = e_ref
+
+    tol_rel = 1e-10
+    tol_abs = 1e-30  # J
+    max_iter = 50
+
+    for i in range(max_iter):
+
+        # Função F(E)
+        F = E_old - (E_g * e_ref) / (E_old + E_g)
+
+        # Derivada F'(E)
+        dF = 1 + (E_g * e_ref) / (E_old + E_g)**2
+
+        # Atualização de Newton
+        E_new = E_old - F/dF
+
+        # Verificação da convergência
+        erro = abs(E_new - E_old)
+
+        if erro <= tol_abs + tol_rel * abs(E_new):
+            return E_new
+
+        # Atualiza a estimativa para a próxima iteração
+        E_old = E_new
+
+    raise RuntimeError("Método de Newton não convergiu.")
+
+e_ref_teste = resultados["transversal"]["E_lambda"][0, 0]
+
+E_teste = energia_newton(E_g, e_ref_teste)
+
+print("\nLambda:", e_ref_teste/e_charge*1e3,"meV")
+print("Energia em meV:", E_teste/e_charge*1e3,"meV")
