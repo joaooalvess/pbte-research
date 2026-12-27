@@ -1,5 +1,5 @@
 import numpy as np
-from dispercao import energia_newton, E_g, e_charge
+from dispercao import energia_newton, E_g, e_charge, kx_angstrom_inv
 from geometria_fio import resultados, h_bar
 
 # no dispersao.py, calculamos o valor corrigido individualmente
@@ -20,3 +20,32 @@ for nome, dados in resultados.items():
 
     print(resultados[nome]["E_fundamental"])
 
+import matplotlib.pyplot as plt
+
+plt.figure(figsize=(9, 6))
+
+plt.plot(
+    kx_angstrom_inv,
+    resultados["transversal"]["E_fundamental"] / e_charge * 1e3,
+    label="Vale transversal"
+)
+
+plt.plot(
+    kx_angstrom_inv,
+    resultados["longitudinal"]["E_fundamental"] / e_charge * 1e3,
+    label="Vale longitudinal"
+)
+
+plt.xlabel(r"$k_x$ ($\mathrm{\AA}^{-1}$)")
+plt.ylabel("Energia (meV)")
+plt.title("Dispersão não parabólica do fio de PbTe [110]")
+
+plt.legend()
+plt.grid()
+plt.savefig(
+    "results/dispersoes_fundamentais_pbte.png",
+    dpi=300,
+    bbox_inches="tight"
+)
+
+plt.close()
