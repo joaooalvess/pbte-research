@@ -94,3 +94,6 @@ E_longitudinal = resultados["longitudinal"]["energias_perp"]
 
 def calcular_estados_transversais():
     return resultados # em resultados estão os valores transversais que partiram do confinamento
+
+if __name__ == "__main__":
+    resultados = calcular_estados_transversais()

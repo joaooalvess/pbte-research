@@ -1,5 +1,7 @@
 import numpy as np
-from geometria_fio import resultados, h_bar
+from geometria_fio import calcular_estados_transversais, h_bar
+
+resultados = calcular_estados_transversais()
 
 e_charge = 1.602176634e-19
 E_g = 190e-3*e_charge
@@ -20,8 +22,6 @@ kx = kx_angstrom_inv * 1e10
 
 for nome, massas in resultados.items():
     m_x = massas["mx"]
-    m_y = massas["my"]
-    m_z = massas["mz"]
 
     # energia cinética longitudinal
     E_cin_longitudinal = (h_bar**2 * kx**2) / (2 * m_x)
@@ -65,16 +65,16 @@ def energia_newton(E_g, e_ref):
 
     for i in range(max_iter):
 
-        # Função F(E)
+        # função F(E)
         F = E_old - (E_g * e_ref) / (E_old + E_g)
 
-        # Derivada F'(E)
+        # derivada F'(E)
         dF = 1 + (E_g * e_ref) / (E_old + E_g)**2
 
-        # Atualização de Newton
+        # atualização de Newton
         E_new = E_old - F/dF
 
-        # Verificação da convergência
+        # verificação da convergência
         erro = abs(E_new - E_old)
 
         if erro <= tol_abs + tol_rel * abs(E_new):
